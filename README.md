@@ -5,7 +5,7 @@ This is the repository for the web app on the Inov Competition created by the fr
 The stack that is used is :
 - Python : FastAPI for the backend, SQLAlchemy for communicate with the PostGreSQL
 - HTML, CSS, JS : base stack to develop web pages with library like Bootstrap or Chart.js
-- React : for the front-end to create web pages (framework : vite)
+- Vue.js : for the front-end to create web pages 
 
 The app will be composed of five pages :
 - Home : present what is the goal of this competition

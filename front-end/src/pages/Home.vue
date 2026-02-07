@@ -1,9 +1,7 @@
-import ProjectCard from "../components/ProjectCard";
-import "../css/Home.css";
+<script setup>
+</script>
 
-function Home() {
-    return (
-        <>
+<template>
         <h1> Bienvenue sur le site web du concours i-nov</h1>
         <p>
             Ce site web est à but de recherche sur les projets lauréats des différentes vagues de ce concours et d'observer les innovations par les entreprises.
@@ -45,9 +43,4 @@ function Home() {
             Il y aura l'ajout de nouvelles fonctionnalités (API, IA, etc) que je travaillerais dans un cadre futur après que l'application soit
             assez mature et performant dans ses premières versions.
         </p>
-        </>
-    )
-
-}
-
-export default Home;
+</template>
