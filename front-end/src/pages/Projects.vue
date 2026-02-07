@@ -4,8 +4,6 @@
 import { onMounted, ref, computed } from 'vue'
 import { fetchProjects } from '@/service/api';
 import ProjectCard from '@/components/ProjectCard.vue';
-import '@/css/Home.css';
-
 // Définition des différentes variables pour récupérer les informations de chargement et de téléchargement
 const error = ref(null)
 const loading = ref(true)

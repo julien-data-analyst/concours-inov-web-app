@@ -1,7 +1,5 @@
 <script setup>
 import { computed } from 'vue' 
-// importer le fichier CSS nécessaire pour la mise en forme
-import '@/css/ProjectCard.css'
 
 // Définie le type d'attribut que va avoir le projet
 const props = defineProps({ // Dépend d'une prop
@@ -13,7 +11,7 @@ const props = defineProps({ // Dépend d'une prop
 
 // permet de créer l'url
 const url_icon = computed(() => {
-  return `${props.project.theme.general_theme}_icon.png`
+  return `${props.project.theme.general_theme}_icon.svg`
 })
 </script>
 
@@ -23,6 +21,7 @@ const url_icon = computed(() => {
       <img
         :src="url_icon"
         :alt="props.project.theme.general_theme"
+        width="125" height="125"
       />
     </div>
 

@@ -8,10 +8,8 @@ import { ref, computed } from 'vue'
   
   <Header />
 
-  <main>
+  <main class="bg-gradient-info text-dark">
     <RouterView />
   </main>
 </template>
 
-<style scoped>
-</style>
