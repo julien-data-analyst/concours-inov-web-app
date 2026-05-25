@@ -6,7 +6,7 @@
 
         <h1 class="navbar-brand d-flex justify-content-center">
             <img src="/icone_gouv.png" width="100" height="50" alt="icone_gouvernement"/>
-            <RouterLink to="/" class="link-body-emphasis link-offset-2 link-underline-opacity-0 link-underline-opacity-75-hover display-5 link-dark text-center">
+            <RouterLink to="/Home" class="link-body-emphasis link-offset-2 link-underline-opacity-0 link-underline-opacity-75-hover display-5 link-dark text-center">
                 <strong>
                     Concours i-nov
                 </strong>
@@ -15,13 +15,13 @@
         <div class="collapse navbar-collapse">
             <ul class="navbar-nav display-6 ms-auto ">
                 <li class="navbar-item mx-0 mx-lg-1">
-                    <RouterLink to="/" class="nav-link link-body-emphasis link-offset-2  py-3 px-0 px-lg-3 rounded">Accueil</RouterLink>
+                    <RouterLink to="/Home" class="nav-link link-body-emphasis link-offset-2  py-3 px-0 px-lg-3 rounded">Accueil</RouterLink>
                 </li>
                 <li class="navbar-item mx-0 mx-lg-1">
-                    <RouterLink to="/projects" class="nav-link link-body-emphasis link-offset-2 py-3 px-0 px-lg-3 rounded">Projets</RouterLink>
+                    <RouterLink to="/Projects" class="nav-link link-body-emphasis link-offset-2 py-3 px-0 px-lg-3 rounded">Projets</RouterLink>
                 </li>
                 <li class="navbar-item mx-0 mx-lg-1">
-                    <RouterLink to="/dashboard" class="nav-link link-body-emphasis link-offset-2 py-3 px-0 px-lg-3 rounded">Dashboard</RouterLink>
+                    <RouterLink to="/Dashboard" class="nav-link link-body-emphasis link-offset-2 py-3 px-0 px-lg-3 rounded">Dashboard</RouterLink>
                 </li>
             </ul>
         </div>

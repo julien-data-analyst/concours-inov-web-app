@@ -1,13 +1,15 @@
-# ---------- Étape 1 : build ----------
-FROM node:20-alpine AS build
+FROM node:24
 
 WORKDIR /app
 
-# Installer les dépendances
-COPY package.json package-lock.json ./
-RUN npm ci
+# Copier uniquement les fichiers nécessaires au cache
+COPY package*.json ./
 
-# Copier le reste du code
+RUN npm install
+
+# Copier le reste du frontend
 COPY . .
 
-CMD ["npm", "run", "dev", "--", "--host"]
+EXPOSE 3000
+
+CMD ["npm", "run", "dev"]
