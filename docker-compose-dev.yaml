@@ -1,18 +1,4 @@
-version: "3.9"
-
 services:
-  db:
-    image: postgres:16-alpine
-    container_name: postgres_db
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    ports:
-      - "${POSTGRES_PORT}:5432"
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
 
   backend:
     build:
@@ -25,14 +11,12 @@ services:
       - ./back-end:/code
     ports:
       - "${BACKEND_PORT}:${BACKEND_PORT}"
-    depends_on:
-      - db
 
   frontend:
     build:
       context: ./front-end
-    container_name: vuejs_frontend
-    command: npm run dev -- --host --port 3000
+    container_name: nuxt_frontend
+    command: npm run dev
     env_file:
       - .env
     volumes:
