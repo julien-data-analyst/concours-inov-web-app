@@ -1,17 +1,45 @@
+# ---------------------------
+# Stage 1: Builder
+# ---------------------------
 
-FROM python:3.12.3
+ARG PYTHON_VERSION=3.12.3
+FROM python:${PYTHON_VERSION}-slim AS builder 
 
+# Copy uv binary from official image (fast modern dependency manager)
+COPY --from=ghcr.io/astral-sh/uv:0.4.20 /uv /bin/uv
 
-WORKDIR /code
+# Enable uv to use system Python instead of isolated environment
+ENV UV_SYSTEM_PYTHON=1
 
+# Set working directory inside builder container
+WORKDIR /app
 
-COPY ./requirements.txt /code/requirements.txt
+# Copy only dependency definition first (better Docker layer caching)
+COPY requirements.txt ./
 
+# Copy application source code
+COPY src/ ./src/
 
-RUN pip install --no-cache-dir --upgrade -r /code/requirements.txt
+# Install dependencies using uv (creates environment / installs packages)
+RUN uv pip install --system --requirement requirements.txt
 
+# ---------------------------
+# Stage 2: Runtime
+# ---------------------------
 
-COPY src ./src
+FROM python:${PYTHON_VERSION}-slim AS runtime 
 
+# Set working directory in final container
+WORKDIR /app
 
-CMD ["fastapi", "run", "src/main.py", "--port", "5000"]
+# Copy installed Python environment from builder stage
+COPY --from=builder /usr/local /usr/local
+
+# Copy application source code only (no build tools)
+COPY --from=builder /app/src ./src
+
+# Ensure Python output is not buffered (useful for logs in Docker)
+ENV PYTHONUNBUFFERED=1
+
+# Default command: open Python shell (container stays interactive)
+CMD ["python"]

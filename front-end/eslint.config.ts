@@ -11,37 +11,7 @@ export default defineConfig([
     extends: ["js/recommended"],
     languageOptions: {
       globals: {
-        ...globals.browser,
-        // Vue core (auto-imported by Nuxt)
-        ref: "readonly",
-        computed: "readonly",
-        reactive: "readonly",
-        watch: "readonly",
-        watchEffect: "readonly",
-        onMounted: "readonly",
-        onUnmounted: "readonly",
-        nextTick: "readonly",
-        // Nuxt composables (auto-imported)
-        useState: "readonly",
-        useRoute: "readonly",
-        useRouter: "readonly",
-        navigateTo: "readonly",
-        definePageMeta: "readonly",
-        useRuntimeConfig: "readonly",
-        $fetch: "readonly",
-        // Project composables (auto-imported by Nuxt from composables/)
-        useAuth: "readonly",
-        useToken: "readonly",
-        useApi: "readonly",
-        useOAuth: "readonly",
-        useHouseholds: "readonly",
-        useFormValidation: "readonly",
-        useNotifBubbles: "readonly",
-        // Zod schemas (auto-imported from composables/ or utils/)
-        loginSchema: "readonly",
-        registerSchema: "readonly",
-        // Types used globally
-        StorageStats: "readonly",
+        ...globals.browser
       },
     },
   },
