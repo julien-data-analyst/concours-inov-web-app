@@ -1,35 +1,35 @@
 <script setup>
+import NavLink from './Links/NavLink.vue';
 </script>
 
 <template>
-    <nav class="navbar navbar-expand-lg text-uppercase">
+  <nav class="navbar navbar-expand-lg text-uppercase bg-principales-blanc py-3 border-b border-ardoise-500">
+    <div class="flex items-center w-full">
+      <!-- Logo -->
+      <a href="https://www.enseignementsup-recherche.gouv.fr/fr/rechercher-une-publication/collection_title/accueil-collection.i-nov-laureats-du-concours-d-innovation?page=1">
+        <img
+          src="/icone_gouv.png"
+          width="100"
+          height="50"
+          alt="icone_gouvernement"
+          class="flex-shrink-0"
+        />
+      </a>
 
-        <h1 class="navbar-brand d-flex justify-content-center">
-            <img src="/icone_gouv.png" width="100" height="50" alt="icone_gouvernement"/>
-            <RouterLink to="/Home" class="link-body-emphasis link-offset-2 link-underline-opacity-0 link-underline-opacity-75-hover display-5 link-dark text-center">
-                <strong>
-                    Concours i-nov
-                </strong>
-            </RouterLink>
-        </h1>
-        <div class="collapse navbar-collapse">
-            <ul class="navbar-nav display-6 ms-auto ">
-                <li class="navbar-item mx-0 mx-lg-1">
-                    <RouterLink to="/Home" class="nav-link link-body-emphasis link-offset-2  py-3 px-0 px-lg-3 rounded">Accueil</RouterLink>
-                </li>
-                <li class="navbar-item mx-0 mx-lg-1">
-                    <RouterLink to="/Projects" class="nav-link link-body-emphasis link-offset-2 py-3 px-0 px-lg-3 rounded">Projets</RouterLink>
-                </li>
-                <li class="navbar-item mx-0 mx-lg-1">
-                    <RouterLink to="/Dashboard" class="nav-link link-body-emphasis link-offset-2 py-3 px-0 px-lg-3 rounded">Dashboard</RouterLink>
-                </li>
-            </ul>
-        </div>
-    </nav>
+      <!-- Titre -->
+      <RouterLink
+        to="/Home"
+        class="text-black no-underline whitespace-nowrap font-bold text-xl mx-6"
+      >
+        CONCOURS I-NOV
+      </RouterLink>
+
+      <!-- Liens de navigation : répartis équitablement -->
+      <div class="flex flex-1 h-full">
+        <NavLink to="/home" label="Accueil" iconName="mdi:home" />
+        <NavLink to="/projects" label="Projets" iconName="mdi:folder-multiple-outline" />
+        <NavLink to="/dashboard" label="Tableau de bord" iconName="mdi:view-dashboard" />
+      </div>
+    </div>
+  </nav>
 </template>
-
-<style scoped>
-nav {
-  background-image: linear-gradient(to right, white, rgb(245, 77, 77), rgb(94, 94, 246));
-}
-</style>
