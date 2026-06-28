@@ -4,6 +4,10 @@ import src.models,src.schemas
 from src.database import SessionLocal, engine
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import defer, joinedload, selectinload
+from cachetools import TTLCache
+from fastapi.encoders import jsonable_encoder
+import os
+projects_cache = TTLCache(maxsize=1, ttl=1800)  # 30 minutes
 
 # Create all tables in the database
 #app.models.Base.metadata.create_all(bind=engine)
@@ -14,9 +18,9 @@ app = FastAPI()
 # Add CORS middleware to allow React frontend to connect
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],  # React's default port
+    allow_origins=[os.getenv("NUXT_URL")],  # Webapp URL
     allow_credentials=True,
-    allow_methods=["*"],  # Allow all HTTP methods
+    allow_methods=["GET"],  # Allow all HTTP methods
     allow_headers=["*"],  # Allow all headers
 )
 
@@ -111,6 +115,8 @@ async def read_projects(db: Session = Depends(get_db)):
         selectinload(src.models.Project.competition)
     ).all()
 
+    projects_cache["projects"] = jsonable_encoder(projects) # Useful to not have the ORM objects results
+
     return projects
 
 # READ - Get all publishers
@@ -122,13 +128,3 @@ async def read_themes(db: Session = Depends(get_db)):
     ).all()
 
     return themes
-
-# READ - Get all publishers
-# @app.get("/general_theme/", response_model=list[src.schemas.Theme])
-# async def read_items(db: Session = Depends(get_db)):
-    
-#     themes = db.query(src.models.Theme).options(
-#         selectinload(src.models.Theme.projects)
-#     )
-
-#     return themes
