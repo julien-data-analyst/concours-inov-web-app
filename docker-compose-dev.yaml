@@ -7,8 +7,9 @@ services:
     command: uvicorn src.main:app --host 0.0.0.0 --port ${BACKEND_PORT} --reload
     env_file:
       - .env
+    working_dir: /app/
     volumes:
-      - ./back-end:/code
+      - ./back-end/src:/app/src/
     ports:
       - "${BACKEND_PORT}:${BACKEND_PORT}"
 

@@ -1,9 +1,10 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 import datetime
 from typing import Optional
 
 # Base schema with common attributes
 class PublisherBase(BaseModel):
+    model_config = ConfigDict(from_attributes=True) # To not get the error of validation when serialize it
     name: str
     web_url: str = ""
     competitions_participated: list[int]
@@ -17,6 +18,7 @@ class Publisher(PublisherBase):
 
 # Base schema with common attributes
 class CompetitionBase(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     web_url: str = ""
     pdf_url: str = ""
     parution: datetime.datetime
@@ -35,6 +37,7 @@ class Competition(CompetitionBase):
 
 # Base schema with common attributes
 class RegionBase(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     name: str
 
 # Schema for reading/returning an item (includes id)
@@ -50,6 +53,7 @@ class Region(RegionBase):
 
 # Base schema with common attributes
 class ThemeBase(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     theme: str
     general_theme: str
 
@@ -62,6 +66,7 @@ class Theme(ThemeBase):
 
 # Base schema with common attributes
 class DepartmentBase(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     name: str
     dep_number: str
 
@@ -78,11 +83,13 @@ class Department(DepartmentBase):
 
 # Base schema with common attributes
 class CompanyBase(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     name: str
     activity: str
 
 # Base schema with common attributes
 class ProjectBase(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     name: str
     pdf_page: int
     vague: int
@@ -113,3 +120,11 @@ class Company(CompanyBase):
     class Config:
         from_attributes = True
 
+# Schema for filtering projects 
+class ProjectFilters(BaseModel):
+    proj_name: Optional[str] = None
+    begin_year: Optional[int] = None
+    ending_year: Optional[int] = None
+    vague: Optional[int] = None
+    gen_theme: Optional[str] = None
+    theme: Optional[str] = None

@@ -7,6 +7,8 @@ from sqlalchemy.orm import defer, joinedload, selectinload
 from cachetools import TTLCache
 from fastapi.encoders import jsonable_encoder
 import os
+from typing import Annotated
+
 projects_cache = TTLCache(maxsize=1, ttl=1800)  # 30 minutes
 
 # Create all tables in the database
@@ -105,7 +107,10 @@ def read_companies(db: Session = Depends(get_db)):
 
 # READ - Get all projects with details
 @app.get("/projects/", response_model=list[src.schemas.Project])
-async def read_projects(db: Session = Depends(get_db)):
+async def read_projects(
+    filters: src.schemas.ProjectFilters = Depends(),
+    db: Session = Depends(get_db)
+    ): # Filters schemas and Response schemas must be separated !!!
     
     projects = db.query(src.models.Project).options(
         selectinload(src.models.Project.theme),
@@ -113,11 +118,42 @@ async def read_projects(db: Session = Depends(get_db)):
         selectinload(src.models.Project.department)
         .joinedload(src.models.Department.region),
         selectinload(src.models.Project.competition)
-    ).all()
+    )
 
-    projects_cache["projects"] = jsonable_encoder(projects) # Useful to not have the ORM objects results
+    # Add filters
+    if filters.begin_year is not None:
+        projects = projects.filter(
+            src.models.Project.beginning_year >= filters.begin_year
+        )
+    
+    if filters.ending_year is not None:
+        projects = projects.filter(
+            src.models.Project.ending_year <= filters.ending_year
+        )
 
-    return projects
+    if filters.vague is not None:
+        projects = projects.filter(
+        src.models.Project.vague == filters.vague
+        ) 
+    
+    # Direct filters by id for the two params themes
+    # if filters.theme:
+    #      projects = projects.filter(
+            
+    #      )
+
+    # if filters.gen_theme:
+    #      projects = projects.filter(
+            
+    #      )
+
+
+    projects_cache["projects"] =  [
+    src.schemas.Project.model_validate(p).model_dump()
+    for p in projects
+    ] # Useful to not have the ORM objects results, permits to explore the data without having to recursing
+
+    return projects.all()
 
 # READ - Get all publishers
 @app.get("/themes/", response_model=list[src.schemas.Theme])
