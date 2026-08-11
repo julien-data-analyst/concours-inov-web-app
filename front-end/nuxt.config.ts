@@ -8,9 +8,15 @@ export default defineNuxtConfig({
     '@nuxt/image',
     '@nuxt/icon',
     '@vite-pwa/nuxt',
+    '@pinia/nuxt',
   ],
   tailwindcss: {
     configPath: '~/tailwind.config.ts',
+  },
+  runtimeConfig: {
+    public: {
+      apiBase: process.env.VITE_API_URL || 'http://localhost:8000',
+    },
   },
   workbox: {
       navigateFallback: '/',
