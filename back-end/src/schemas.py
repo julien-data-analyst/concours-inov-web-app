@@ -128,3 +128,4 @@ class ProjectFilters(BaseModel):
     vague: Optional[int] = None
     gen_theme: Optional[str] = None
     theme: Optional[str] = None
+    comp_name: Optional[str] = None

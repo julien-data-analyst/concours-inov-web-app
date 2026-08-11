@@ -137,17 +137,25 @@ async def read_projects(
         ) 
     
     # Direct filters by id for the two params themes
-    # if filters.theme:
-    #      projects = projects.filter(
-            
-    #      )
+    if filters.theme is not None:
+          projects = projects.filter(
+            src.models.Project.theme.like(f"%{filters.theme}%")
+          )
 
-    # if filters.gen_theme:
-    #      projects = projects.filter(
-            
-    #      )
+    if filters.gen_theme is not None:
+          projects = projects.filter(
+            src.models.Project.gen_theme.like(f"%{filters.gen_theme}%")
+          )
 
+    if filters.proj_name is not None:
+        projects = projects.filter(
+            src.models.Project.name.like(f"%{filters.proj_name}%")
+        )
 
+    if filters.comp_name is not None:
+        projects = projects.filter(
+            src.models.Company.name.like(f"%{filters.comp_name}%")
+        )
     projects_cache["projects"] =  [
     src.schemas.Project.model_validate(p).model_dump()
     for p in projects
