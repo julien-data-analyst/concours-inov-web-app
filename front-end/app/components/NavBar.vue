@@ -6,7 +6,7 @@ import NavLink from './Links/NavLink.vue';
   <nav class="navbar navbar-expand-lg text-uppercase bg-principales-blanc py-3 border-b border-ardoise-500">
     <div class="flex items-center w-full">
       <!-- Logo -->
-      <a href="https://www.enseignementsup-recherche.gouv.fr/fr/rechercher-une-publication/collection_title/accueil-collection.i-nov-laureats-du-concours-d-innovation?page=1">
+      <a href="https://www.info.gouv.fr/organisation/secretariat-general-pour-l-investissement-sgpi/concours-d-innovation-volet-i-nov">
         <img
           src="/icone_gouv.png"
           width="100"
